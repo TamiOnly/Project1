@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中科创课智能助手</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header animate__animated animate__fadeInDown">
+            <div class="header-content">
+                <h1><i class="fas fa-flask"></i> 高中科创课智能助手</h1>
+                <p class="subtitle">助力科学创新，提升实验能力</p>
+            </div>
+        </header>
+
+        <!-- 主要功能区域 -->
+        <main class="main-content">
+            <!-- 功能选择卡片 -->
+            <section class="feature-cards animate__animated animate__fadeInUp">
+                <div class="card" id="evaluate-card">
+                    <div class="card-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>方案评估</h3>
+                    <p>评估实验方案的可行性和科学性</p>
+                    <button class="btn btn-primary" onclick="showSection('evaluate-section')">开始评估</button>
+                </div>
+
+                <div class="card" id="chat-card">
+                    <div class="card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>智能问答</h3>
+                    <p>与AI助手互动，解决实验问题</p>
+                    <button class="btn btn-primary" onclick="showSection('chat-section')">开始对话</button>
+                </div>
+
+                <div class="card" id="result-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>结果评价</h3>
+                    <p>基于实验结果进行综合评价</p>
+                    <button class="btn btn-primary" onclick="showSection('result-section')">提交结果</button>
+                </div>
+            </section>
+
+            <!-- 实验方案评估区域 -->
+            <section class="content-section" id="evaluate-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-search-plus"></i> 实验方案评估</h2>
+                    <button class="btn btn-secondary" onclick="showSection('home')">
+                        <i class="fas fa-arrow-left"></i> 返回
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="subject-select">学科领域：</label>
+                        <select id="subject-select" class="form-control">
+                            <option value="物理">物理</option>
+                            <option value="化学">化学</option>
+                            <option value="生物">生物</option>
+                            <option value="通用">通用</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experiment-plan">实验方案：</label>
+                        <textarea id="experiment-plan" class="form-control" rows="10" 
+                                placeholder="请详细描述您的实验方案，包括实验目的、原理、器材、步骤等..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" onclick="evaluateExperiment()">
+                        <i class="fas fa-cog fa-spin" id="evaluate-spinner" style="display: none;"></i>
+                        评估方案
+                    </button>
+                </div>
+                
+                <div id="evaluation-result" class="result-container" style="display: none;">
+                    <!-- 评估结果将在这里显示 -->
+                </div>
+            </section>
+
+            <!-- 智能问答区域 -->
+            <section class="content-section" id="chat-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-comments"></i> 智能问答助手</h2>
+                    <button class="btn btn-secondary" onclick="showSection('home')">
+                        <i class="fas fa-arrow-left"></i> 返回
+                    </button>
+                </div>
+                
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot"></i>
+                                <div class="text">
+                                    您好！我是您的实验助手。请告诉我您在实验中遇到的问题，我会尽力帮助您解决。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" class="chat-input" 
+                               placeholder="请输入您的问题..." onkeypress="handleChatKeyPress(event)">
+                        <button class="btn btn-primary" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 结果评价区域 -->
+            <section class="content-section" id="result-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> 实验结果评价</h2>
+                    <button class="btn btn-secondary" onclick="showSection('home')">
+                        <i class="fas fa-arrow-left"></i> 返回
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="original-plan">原始实验方案（可选）：</label>
+                        <textarea id="original-plan" class="form-control" rows="4" 
+                                placeholder="请输入原始的实验方案..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experiment-data">实验数据和结果：</label>
+                        <textarea id="experiment-data" class="form-control" rows="8" 
+                                placeholder="请输入实验数据、观察结果、分析过程等..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="conclusion">实验结论：</label>
+                        <textarea id="conclusion" class="form-control" rows="4" 
+                                placeholder="请输入您的实验结论..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" onclick="evaluateResult()">
+                        <i class="fas fa-cog fa-spin" id="result-spinner" style="display: none;"></i>
+                        评价结果
+                    </button>
+                </div>
+                
+                <div id="result-evaluation" class="result-container" style="display: none;">
+                    <!-- 结果评价将在这里显示 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2025 高中科创课智能助手 | 助力科学教育发展</p>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-flask fa-spin"></i>
+            <p>正在处理中，请稍候...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
